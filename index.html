@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Academy - Certificate & Paper Result</title>
+  <style>
+    /* ============ GLOBAL ============ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0b0c10, #1f2833);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ============ NAVBAR ============ */
+    .navbar {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.4em;
+      color: #00ffcc;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 5px 10px;
+      transition: all 0.3s ease;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active {
+      color: #00ffcc;
+      border-bottom: 2px solid #00ffcc;
+    }
+
+    /* ============ CONTAINERS ============ */
+    .container,
+    .medical-container,
+    .contact-section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(0, 255, 204, 0.2);
+    }
+
+    h1, h2 {
+      color: #00ffcc;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    p, li {
+      line-height: 1.8;
+      font-size: 1.05em;
+    }
+
+    ul {
+      list-style-position: inside;
+      padding-left: 15px;
+    }
+
+    /* ============ BUTTON ============ */
+    button {
+      padding: 12px 30px;
+      font-size: 1em;
+      background: linear-gradient(135deg, #00ffcc, #00cc99);
+      color: #0b0c10;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(0, 255, 204, 0.4);
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      text-align: center;
+      padding: 20px 0;
+      background: rgba(0, 0, 0, 0.2);
+      color: #aaa;
+      font-size: 0.9em;
+      margin-top: auto;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .nav-links {
+        gap: 15px;
+      }
+    }
+
+    /* ============ PAGE SECTIONS ============ */
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- 🧭 Navbar -->
+  <nav class="navbar">
+    <div class="logo">AI Academy</div>
+    <ul class="nav-links">
+      <li><a href="#" data-page="home" class="nav-link active">Home</a></li>
+      <li><a href="#" data-page="medical" class="nav-link">AI in Medicine</a></li>
+      <li><a href="#" data-page="paper" class="nav-link">Paper Result</a></li>
+      <li><a href="#" data-page="about" class="nav-link">About</a></li>
+      <li><a href="#" data-page="contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <div id="home" class="page-section active">
+    <div class="container">
+      <h1>🎓 Certificate Verifier</h1>
+      <div class="search-box">
+        <input type="text" id="certID" placeholder="Enter Certificate ID" />
+        <button onclick="verifyCertificate()">Verify</button>
+      </div>
+      <div id="result" class="result hidden">
+        <h2 id="status"></h2>
+        <p id="name"></p>
+        <p id="course"></p>
+        <p id="date"></p>
+      </div>
+    </div>
+    <footer><p>© 2025 Professional Certification Authority</p></footer>
+  </div>
+
+  <!-- PAPER RESULT -->
+  <div id="paper" class="page-section">
+    <div class="medical-container">
+      <h2>📝 Paper Acceptance & Conference Details</h2>
+
+      <h3>1. Paper Result</h3>
+      <p>
+        Congratulations! Your research paper titled <strong>“AI-Driven Predictive Analytics in Modern Healthcare”</strong> 
+        has been accepted for presentation at the <strong>International Conference on Artificial Intelligence and Data Science (ICAIDS 2025)</strong>.
+      </p>
+
+      <h3>2. About the Paper</h3>
+      <p>
+        The paper explores innovative uses of deep learning for patient diagnosis and treatment prediction. 
+        It combines CNN architectures with clinical datasets to improve the accuracy of medical decisions.
+        The research contributes to bridging the gap between theoretical models and real-world healthcare applications.
+      </p>
+
+      <h3>3. About the Conference</h3>
+      <p>
+        The ICAIDS 2025 conference brings together global researchers, data scientists, and AI engineers 
+        to discuss the latest advancements in artificial intelligence, data mining, and smart systems. 
+        The event will take place in <strong>Paris, France, from June 12–15, 2025</strong>.
+      </p>
+
+      <ul>
+        <li>📅 Dates: June 12–15, 2025</li>
+        <li>📍 Venue: Paris Convention Center, France</li>
+        <li>🌐 Official Website: <a href="#" style="color:#00ffcc;">www.icaids2025.org</a></li>
+      </ul>
+
+      <h3>4. Payment & Registration</h3>
+      <p>
+        To confirm your participation, please complete the registration by paying the conference fee. 
+        Payment includes publication charges, access to all sessions, lunch, and digital proceedings.
+      </p>
+
+      <ul>
+        <li>💳 Registration Fee (Authors): <strong>€250</strong></li>
+        <li>💳 Registration Fee (Listeners): <strong>€150</strong></li>
+        <li>🕓 Payment Deadline: May 15, 2025</li>
+      </ul>
+
+      <p>Payment can be made via:</p>
+      <ul>
+        <li>Bank Transfer – IBAN: <strong>FR76 1234 5678 9000</strong></li>
+        <li>PayPal – <strong>payments@icaids2025.org</strong></li>
+      </ul>
+
+      <div style="text-align:center;">
+        <button onclick="navigateTo('home')">🔙 Back to Home</button>
+      </div>
+    </div>
+    <footer><p>© 2025 Professional Certification Authority</p></footer>
+  </div>
+
+  <!-- MEDICAL -->
+  <div id="medical" class="page-section">
+    <div class="medical-container">
+      <h2>🤖 Artificial Intelligence in the Medical Domain</h2>
+      <p>Artificial Intelligence (AI) is transforming healthcare by enabling machines to analyze data, assist in diagnosis, and even predict diseases before they appear.</p>
+    </div>
+    <footer><p>© 2025 Professional Certification Authority</p></footer>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="page-section">
+    <div class="medical-container">
+      <h2>About AI Academy</h2>
+      <p>AI Academy is dedicated to teaching data science, deep learning, and applied AI with a focus on practical skills and global collaboration.</p>
+    </div>
+    <footer><p>© 2025 Professional Certification Authority</p></footer>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="contact" class="page-section">
+    <div class="contact-section">
+      <h2>Contact Us</h2>
+      <p>📧 <strong>Email:</strong> support@aiacademy.org</p>
+      <p>📍 <strong>Address:</strong> Algiers, Algeria</p>
+      <p>☎️ <strong>Phone:</strong> +213 555 123 456</p>
+    </div>
+    <footer><p>© 2025 Professional Certification Authority</p></footer>
+  </div>
+
+  <script>
+    const certificates = {
+      "AI2024001": { name: "Ahmed Benali", course: "Advanced Deep Learning", date: "December 15, 2024" },
+      "AI2024002": { name: "Sarah Mansouri", course: "Data Science Fundamentals", date: "November 20, 2024" },
+      "AI2024003": { name: "Karim Zerouali", course: "AI in Healthcare", date: "January 10, 2025" }
+    };
+
+    function verifyCertificate() {
+      const certID = document.getElementById('certID').value.trim();
+      const resultDiv = document.getElementById('result');
+      const statusEl = document.getElementById('status');
+      const nameEl = document.getElementById('name');
+      const courseEl = document.getElementById('course');
+      const dateEl = document.getElementById('date');
+
+      if (!certID) {
+        alert('Please enter a certificate ID');
+        return;
+      }
+
+      resultDiv.classList.remove('hidden', 'valid', 'invalid');
+
+      if (certificates[certID]) {
+        const cert = certificates[certID];
+        resultDiv.classList.add('valid');
+        statusEl.textContent = '✅ Certificate Valid';
+        nameEl.innerHTML = `<strong>Name:</strong> ${cert.name}`;
+        courseEl.innerHTML = `<strong>Course:</strong> ${cert.course}`;
+        dateEl.innerHTML = `<strong>Issued:</strong> ${cert.date}`;
+      } else {
+        resultDiv.classList.add('invalid');
+        statusEl.textContent = '❌ Certificate Not Found';
+        nameEl.textContent = 'The certificate ID you entered does not exist in our database.';
+        courseEl.textContent = '';
+        dateEl.textContent = '';
+      }
+    }
+
+    function navigateTo(page) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(page).classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.dataset.page === page);
+      });
+    }
+
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigateTo(link.dataset.page);
+      });
+    });
+
+    document.getElementById('certID').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') verifyCertificate();
+    });
+  </script>
+
+</body>
+</html>
